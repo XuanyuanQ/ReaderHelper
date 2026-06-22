@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ReadCoach MVP</title>
+    <link rel="stylesheet" href="./src/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="top-bar">
+        <div>
+          <p class="eyebrow">AI English Reading Coach</p>
+          <h1>ReadCoach</h1>
+        </div>
+        <div class="settings-strip" aria-label="Learning settings">
+          <label>
+            Level
+            <select id="levelSelect">
+              <option>Beginner</option>
+              <option selected>Intermediate</option>
+              <option>Advanced</option>
+              <option>IELTS</option>
+              <option>TOEFL</option>
+              <option>GRE</option>
+            </select>
+          </label>
+          <label>
+            Mode
+            <select id="modeSelect">
+              <option value="native">Native language</option>
+              <option value="english" selected>English</option>
+              <option value="mixed">Mixed</option>
+            </select>
+          </label>
+          <label>
+            Native language
+            <input id="nativeLanguageInput" type="text" value="Chinese" />
+          </label>
+        </div>
+      </header>
+
+      <main class="workspace">
+        <section class="reader-panel" aria-label="Reading workspace">
+          <div class="panel-heading">
+            <div>
+              <h2>Reading Text</h2>
+              <p>Select a word, phrase, or sentence, then ask the coach.</p>
+            </div>
+            <button id="resetTextButton" type="button" class="ghost-button">Reset sample</button>
+          </div>
+
+          <textarea id="passageInput" class="passage-input" spellcheck="false"></textarea>
+
+          <div class="reading-surface" id="readingSurface" tabindex="0" aria-label="Selectable reading text"></div>
+
+          <div class="selection-toolbar" id="selectionToolbar" hidden>
+            <span id="selectedPreview"></span>
+            <button type="button" data-action="explain">Explain</button>
+            <button type="button" data-action="structure">Break sentence</button>
+            <button type="button" data-action="remember">Help me remember</button>
+          </div>
+        </section>
+
+        <aside class="coach-panel" aria-label="AI coach panel">
+          <div class="coach-header">
+            <div>
+              <p class="eyebrow">Current focus</p>
+              <h2 id="focusTitle">Select text to start</h2>
+            </div>
+            <div class="coach-controls">
+              <button id="transcriptToggleButton" type="button" class="icon-button" aria-pressed="true" title="Toggle answer text">Text On</button>
+              <button id="voiceOutputButton" type="button" class="icon-button" aria-pressed="true" title="Toggle voice output">Speak</button>
+              <span id="sessionState" class="status-pill">Idle</span>
+            </div>
+          </div>
+
+          <div class="context-box" id="contextBox">
+            Your selected text and surrounding context will appear here.
+          </div>
+
+          <div class="conversation" id="conversation" aria-live="polite"></div>
+
+          <div class="quick-actions" id="quickActions">
+            <button type="button" data-question="Can you explain it more simply?">Simpler</button>
+            <button type="button" data-question="Give me another example.">Example</button>
+            <button type="button" data-question="What is the sentence structure?">Sentence structure</button>
+            <button type="button" data-question="How can I remember this?">Remember</button>
+          </div>
+
+          <form class="question-form" id="questionForm">
+            <button id="voiceInputButton" type="button" class="mic-button" title="Ask by voice">Mic</button>
+            <input
+              id="questionInput"
+              type="text"
+              placeholder="Ask about the selected text..."
+              autocomplete="off"
+            />
+            <button id="askButton" type="submit">Ask</button>
+          </form>
+          <p id="voiceStatus" class="voice-status">Voice input uses your browser's speech recognition when available.</p>
+        </aside>
+      </main>
+
+      <section class="cards-panel" aria-label="Memory cards">
+        <div class="panel-heading">
+          <div>
+            <h2>Memory Cards</h2>
+            <p>Cards are created after the coach summarizes what you understood.</p>
+          </div>
+          <button id="clearCardsButton" type="button" class="ghost-button">Clear cards</button>
+        </div>
+        <div id="cardsList" class="cards-list"></div>
+      </section>
+    </div>
+
+    <script src="./src/app.js"></script>
+  </body>
+</html>
